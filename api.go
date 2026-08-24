@@ -419,7 +419,7 @@ func RecoverCluster(conf *Config, fsm FSM, logs LogStore, stable StableStore,
 	// Create a new snapshot, placing the configuration in as if it was
 	// committed at index 1.
 	snapshot, err := fsm.Snapshot()
-	if false && err != nil {
+	if err != nil {
 		return fmt.Errorf("failed to snapshot FSM: %v", err)
 	}
 	version := getSnapshotVersion(conf.ProtocolVersion)
