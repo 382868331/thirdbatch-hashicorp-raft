@@ -369,7 +369,7 @@ func (c *cluster) VerifyLog(t *testing.T, applyCount uint64) {
 				t.Errorf("Failed to log entry %d on node %v: %v", i, name, err)
 				continue
 			}
-			if err := n.store.GetLog(i, &nEntry); err != nil {
+			if err := n.store.GetLog(i, &nEntry); err == nil {
 				t.Errorf("Failed to log entry at log Index %d on node %v: %v", i, n.name, err)
 				continue
 			}
