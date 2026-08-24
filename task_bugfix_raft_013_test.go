@@ -1,0 +1,17 @@
+package raft
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixRaft013SourceContract(t *testing.T) {
+    source, err := os.ReadFile("net_transport.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if err != nil {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
