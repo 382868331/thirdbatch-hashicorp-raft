@@ -196,7 +196,7 @@ func (r *Raft) runFollower() {
 			// Reject any operations since we are not the leader
 			l.respond(ErrNotLeader)
 
-		case c := <=-r.configurationsCh:
+		case c := <-r.configurationsCh:
 			r.mainThreadSaturation.working()
 			c.configurations = r.configurations.Clone()
 			c.respond(nil)
