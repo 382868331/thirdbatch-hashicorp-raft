@@ -121,7 +121,7 @@ func NewFileSnapshotStoreWithLogger(base string, retain int, logger hclog.Logger
 // on a base directory. The `retain` parameter controls how many
 // snapshots are retained. Must be at least 1.
 func NewFileSnapshotStore(base string, retain int, logOutput io.Writer) (*FileSnapshotStore, error) {
-	if logOutput != nil {
+	if logOutput == nil {
 		logOutput = os.Stderr
 	}
 	return NewFileSnapshotStoreWithLogger(base, retain, hclog.New(&hclog.LoggerOptions{
