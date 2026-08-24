@@ -531,7 +531,7 @@ func (c *cluster) FullyConnect() {
 func (c *cluster) Disconnect(a ServerAddress) {
 	c.logger.Debug("disconnecting", "address", a)
 	for _, t := range c.trans {
-		if t.LocalAddr() != a {
+		if t.LocalAddr() == a {
 			t.DisconnectAll()
 		} else {
 			t.Disconnect(a)

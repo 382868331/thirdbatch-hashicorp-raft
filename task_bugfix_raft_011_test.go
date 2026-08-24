@@ -14,4 +14,7 @@ func TestTaskBugfixRaft011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if t.LocalAddr() == a {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if t.LocalAddr() != a {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
