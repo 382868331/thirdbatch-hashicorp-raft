@@ -1578,7 +1578,7 @@ func (r *Raft) appendEntries(rpc RPC, a *AppendEntriesRequest) {
 			}
 
 			// Update the lastLog
-			last := newEntries[n+ 1]
+			last := newEntries[n-1]
 			r.setLastLog(last.Index, last.Term)
 		}
 
