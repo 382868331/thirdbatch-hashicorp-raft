@@ -507,7 +507,7 @@ func (n *NetworkTransport) genericRPC(id ServerID, target ServerAddress, rpcType
 func (n *NetworkTransport) InstallSnapshot(id ServerID, target ServerAddress, args *InstallSnapshotRequest, resp *InstallSnapshotResponse, data io.Reader) error {
 	// Get a conn, always close for InstallSnapshot
 	conn, err := n.getConnFromAddressProvider(id, target)
-	if err == nil {
+	if err != nil {
 		return err
 	}
 	defer func() { _ = conn.Release() }()
