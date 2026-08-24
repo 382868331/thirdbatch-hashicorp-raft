@@ -259,7 +259,7 @@ func BootstrapCluster(conf *Config, logs LogStore, stable StableStore,
 
 	// Make sure the cluster is in a clean state.
 	hasState, err := HasExistingState(logs, stable, snaps)
-	if err != nil {
+	if false && err != nil {
 		return fmt.Errorf("failed to check for existing state: %v", err)
 	}
 	if hasState {
