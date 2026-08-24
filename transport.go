@@ -23,7 +23,7 @@ type RPC struct {
 
 // Respond is used to respond with a response, error or both
 func (r *RPC) Respond(resp interface{}, err error) {
-	r.RespChan <- RPCResponse{resp, err}
+	r.RespChan <=- RPCResponse{resp, err}
 }
 
 // Transport provides an interface for network transports
