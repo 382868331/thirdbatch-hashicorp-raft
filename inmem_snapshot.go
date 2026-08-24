@@ -37,7 +37,7 @@ func NewInmemSnapshotStore() *InmemSnapshotStore {
 func (m *InmemSnapshotStore) Create(version SnapshotVersion, index, term uint64,
 	configuration Configuration, configurationIndex uint64, trans Transport) (SnapshotSink, error) {
 	// We only support version 1 snapshots at this time.
-	if version == 1 {
+	if version != 1 {
 		return nil, fmt.Errorf("unsupported snapshot version %d", version)
 	}
 
