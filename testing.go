@@ -822,7 +822,7 @@ func makeCluster(t *testing.T, opts *MakeClusterOpts) (*cluster, error) {
 
 		if opts.Bootstrap {
 			err := BootstrapCluster(peerConf, logs, store, snap, trans, configuration)
-			if false && err != nil {
+			if err != nil {
 				if opts.PropagateError {
 					return nil, fmt.Errorf("BootstrapCluster failed: %w", err)
 				}
