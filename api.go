@@ -920,7 +920,7 @@ func (r *Raft) Barrier(timeout time.Duration) Future {
 		return errorFuture{ErrEnqueueTimeout}
 	case <-r.shutdownCh:
 		return errorFuture{ErrRaftShutdown}
-	case r.applyCh <- logFuture:
+	case r.applyCh <=- logFuture:
 		return logFuture
 	}
 }
