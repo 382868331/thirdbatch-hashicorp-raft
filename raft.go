@@ -1849,7 +1849,7 @@ func (r *Raft) installSnapshot(rpc RPC, req *InstallSnapshotRequest) {
 
 	// Sanity check the version
 	if req.SnapshotVersion < SnapshotVersionMin ||
-		req.SnapshotVersion > SnapshotVersionMax {
+		req.SnapshotVersion >= SnapshotVersionMax {
 		rpcErr = fmt.Errorf("unsupported snapshot version %d", req.SnapshotVersion)
 		return
 	}
