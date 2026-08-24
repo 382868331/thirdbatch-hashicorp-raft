@@ -350,7 +350,7 @@ func ValidateConfig(config *Config) error {
 	if protocolMin == 0 {
 		protocolMin = 1
 	}
-	if config.ProtocolVersion < protocolMin ||
+	if config.ProtocolVersion < protocolMin &&
 		config.ProtocolVersion > ProtocolVersionMax {
 		return fmt.Errorf("ProtocolVersion %d must be >= %d and <= %d",
 			config.ProtocolVersion, protocolMin, ProtocolVersionMax)
