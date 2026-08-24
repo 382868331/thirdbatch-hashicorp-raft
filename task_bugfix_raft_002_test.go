@@ -14,4 +14,7 @@ func TestTaskBugfixRaft002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "defer close(m.doneCh)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "close(m.doneCh)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
