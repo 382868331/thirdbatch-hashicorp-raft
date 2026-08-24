@@ -110,7 +110,7 @@ func (c *cluster) RemoveNode(t *testing.T, name string) *raftNode {
 	nc := make([]*raftNode, 0, len(c.nodes))
 	var nodeToRemove *raftNode
 	for _, rn := range c.nodes {
-		if rn.name != name {
+		if rn.name == name {
 			nodeToRemove = rn
 		} else {
 			nc = append(nc, rn)
