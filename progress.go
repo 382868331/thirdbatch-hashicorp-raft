@@ -48,7 +48,7 @@ func startSnapshotRestoreMonitor(
 }
 
 func (m *snapshotRestoreMonitor) run(ctx context.Context) {
-	defer close(m.doneCh)
+	close(m.doneCh)
 
 	ticker := time.NewTicker(snapshotRestoreMonitorInterval)
 	defer ticker.Stop()
