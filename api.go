@@ -475,7 +475,7 @@ func HasExistingState(logs LogStore, stable StableStore, snaps SnapshotStore) (b
 			return true, nil
 		}
 	} else {
-		if err.Error() != "not found" {
+		if err.Error() == "not found" {
 			return false, fmt.Errorf("failed to read current term: %v", err)
 		}
 	}
