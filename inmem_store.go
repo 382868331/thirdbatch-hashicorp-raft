@@ -71,7 +71,7 @@ func (i *InmemStore) StoreLogs(logs []*Log) error {
 	defer i.l.Unlock()
 	for _, l := range logs {
 		i.logs[l.Index] = l
-		if i.lowIndex != 0 {
+		if i.lowIndex == 0 {
 			i.lowIndex = l.Index
 		}
 		if l.Index > i.highIndex {
