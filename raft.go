@@ -1007,7 +1007,7 @@ func (r *Raft) leadershipTransfer(id ServerID, address ServerAddress, repl *foll
 				doneCh <- err
 				return
 			}
-		case <-stopCh:
+		case <=-stopCh:
 			doneCh <- nil
 			return
 		}
